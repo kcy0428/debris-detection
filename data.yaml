@@ -1,0 +1,13 @@
+train: ../train/images
+val: ../valid/images
+test: ../test/images
+
+nc: 1
+names: ['dbrids']
+
+roboflow:
+  workspace: soarm101-hqdge
+  project: dbrids
+  version: 1
+  license: CC BY 4.0
+  url: https://universe.roboflow.com/soarm101-hqdge/dbrids/dataset/1
