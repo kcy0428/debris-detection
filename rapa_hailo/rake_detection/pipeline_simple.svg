@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1060" height="620" viewBox="0 0 1060 620" xmlns="http://www.w3.org/2000/svg" font-family="'Courier New', monospace">
+<defs>
+  <filter id="glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="glowS"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="shadow"><feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#000" flood-opacity="0.6"/></filter>
+
+  <linearGradient id="gBg"     x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:#0d1117"/><stop offset="100%" style="stop-color:#161b22"/></linearGradient>
+  <linearGradient id="gVideo"  x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:#1f4e8c"/><stop offset="100%" style="stop-color:#0d2a52"/></linearGradient>
+  <linearGradient id="gBox"    x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:#1a6e3c"/><stop offset="100%" style="stop-color:#0d3d21"/></linearGradient>
+  <linearGradient id="gHailo"  x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:#8b2c0d"/><stop offset="100%" style="stop-color:#5a1a07"/></linearGradient>
+  <linearGradient id="gDFL"    x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:#4a1e8a"/><stop offset="100%" style="stop-color:#2a0f5a"/></linearGradient>
+  <linearGradient id="gNMS"    x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:#5a4a00"/><stop offset="100%" style="stop-color:#3a3000"/></linearGradient>
+  <linearGradient id="gOut"    x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:#1a4a1a"/><stop offset="100%" style="stop-color:#0d280d"/></linearGradient>
+
+  <!-- 애니메이션 패킷 경로 -->
+  <path id="p01" d="M148,200 L178,200"/>
+  <path id="p12" d="M336,200 L366,200"/>
+  <path id="p23" d="M524,200 L554,200"/>
+  <path id="p34" d="M712,200 L742,200"/>
+  <path id="p45" d="M900,200 L930,200"/>
+
+  <!-- 하이로 내부 서브블럭 경로 (위→아래) -->
+  <path id="pHA" d="M615,292 L615,322"/>
+  <path id="pAB" d="M615,382 L615,412"/>
+  <path id="pBC" d="M615,472 L615,502"/>
+</defs>
+
+<!-- Background -->
+<rect width="1060" height="620" fill="url(#gBg)"/>
+
+<!-- Title -->
+<text x="530" y="32" text-anchor="middle" fill="#e6edf3" font-size="17" font-weight="bold" letter-spacing="1">Rake Broken Detection — Hailo-8L Inference Pipeline</text>
+<text x="530" y="50" text-anchor="middle" fill="#8b949e" font-size="10">YOLOv8 Detection · rake_broken_best.hef · 2 classes: rake / broken</text>
+<line x1="40" y1="58" x2="1020" y2="58" stroke="#30363d" stroke-width="1"/>
+
+<!-- ═══════════════════════════════════
+     ZONE 배경
+═══════════════════════════════════ -->
+<!-- CPU zone -->
+<rect x="30" y="66" width="530" height="168" rx="10" fill="none" stroke="#1f6feb" stroke-width="1" stroke-dasharray="5,4" opacity="0.5"/>
+<rect x="40" y="62" width="100" height="16" rx="3" fill="#0d1117"/>
+<text x="90" y="74" text-anchor="middle" fill="#388bfd" font-size="10" font-weight="bold">CPU  (RPi5)</text>
+
+<!-- Hailo zone -->
+<rect x="570" y="66" width="220" height="168" rx="10" fill="none" stroke="#f78166" stroke-width="1" stroke-dasharray="5,4" opacity="0.5"/>
+<rect x="580" y="62" width="100" height="16" rx="3" fill="#0d1117"/>
+<text x="630" y="74" text-anchor="middle" fill="#f78166" font-size="10" font-weight="bold">Hailo-8L  (NPU)</text>
+
+<!-- CPU postprocess zone -->
+<rect x="800" y="66" width="230" height="168" rx="10" fill="none" stroke="#1f6feb" stroke-width="1" stroke-dasharray="5,4" opacity="0.5"/>
+<rect x="810" y="62" width="130" height="16" rx="3" fill="#0d1117"/>
+<text x="875" y="74" text-anchor="middle" fill="#388bfd" font-size="10" font-weight="bold">CPU  (Postprocess)</text>
+
+<!-- ═══════════════════════════════════
+     메인 파이프라인 블럭 (상단 가로줄)
+═══════════════════════════════════ -->
+
+<!-- 1. Video Decode -->
+<rect x="30" y="160" width="148" height="80" rx="8" fill="url(#gVideo)" stroke="#388bfd" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="104" y="188" text-anchor="middle" fill="#7eb8ff" font-size="11" font-weight="bold">VIDEO DECODE</text>
+<text x="104" y="204" text-anchor="middle" fill="#8b949e" font-size="9">OpenCV  VideoCapture</text>
+<text x="104" y="218" text-anchor="middle" fill="#c9d1d9" font-size="9">rake.mp4 → BGR frame</text>
+<text x="104" y="232" text-anchor="middle" fill="#3fb950" font-size="8.5">1280 × 720 × 3</text>
+
+<!-- 2. Letterbox -->
+<rect x="218" y="160" width="148" height="80" rx="8" fill="url(#gBox)" stroke="#3fb950" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="292" y="188" text-anchor="middle" fill="#7ddb8e" font-size="11" font-weight="bold">LETTERBOX</text>
+<text x="292" y="204" text-anchor="middle" fill="#8b949e" font-size="9">resize + gray pad(114)</text>
+<text x="292" y="218" text-anchor="middle" fill="#c9d1d9" font-size="9">scale=0.5 · pad=80px</text>
+<text x="292" y="232" text-anchor="middle" fill="#3fb950" font-size="8.5">640 × 640 × 3  UINT8</text>
+
+<!-- 3. PCIe Send (화살표 구간이라 별도 블럭 없이 라벨만) -->
+<text x="406" y="185" text-anchor="middle" fill="#f78166" font-size="9" font-weight="bold">PCIe</text>
+<text x="406" y="197" text-anchor="middle" fill="#8b949e" font-size="8">~1.2 MB</text>
+<text x="406" y="209" text-anchor="middle" fill="#8b949e" font-size="8">send</text>
+
+<!-- 4. Hailo NPU -->
+<rect x="572" y="148" width="216" height="104" rx="8" fill="url(#gHailo)" stroke="#f78166" stroke-width="2" filter="url(#shadow)"/>
+<text x="680" y="174" text-anchor="middle" fill="#ffaa88" font-size="12" font-weight="bold">HAILO-8L  NPU</text>
+<text x="680" y="190" text-anchor="middle" fill="#8b949e" font-size="9">rake_broken_best.hef</text>
+<text x="680" y="206" text-anchor="middle" fill="#c9d1d9" font-size="9">YOLOv8  Backbone + Neck + Head</text>
+<text x="680" y="221" text-anchor="middle" fill="#f78166" font-size="9">INT8 quantized · ~15 ms</text>
+<text x="680" y="236" text-anchor="middle" fill="#8b949e" font-size="8.5">2 classes: rake / broken</text>
+<!-- pulse -->
+<circle cx="680" cy="195" r="8" fill="none" stroke="#f78166" stroke-width="1.5" opacity="0">
+  <animate attributeName="r"       values="8;50"  dur="2s" repeatCount="indefinite"/>
+  <animate attributeName="opacity" values="0.7;0" dur="2s" repeatCount="indefinite"/>
+</circle>
+
+<!-- 5. DFL + Sigmoid -->
+<rect x="800" y="160" width="148" height="80" rx="8" fill="url(#gDFL)" stroke="#a371f7" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="874" y="184" text-anchor="middle" fill="#c49aff" font-size="10" font-weight="bold">DFL + SIGMOID</text>
+<text x="874" y="199" text-anchor="middle" fill="#8b949e" font-size="9">softmax(16 bins) × stride</text>
+<text x="874" y="213" text-anchor="middle" fill="#c9d1d9" font-size="9">sigmoid(cls) → conf</text>
+<text x="874" y="227" text-anchor="middle" fill="#3fb950" font-size="8.5">8400 × (bbox + conf)</text>
+
+<!-- PCIe return 라벨 -->
+<text x="762" y="185" text-anchor="middle" fill="#f78166" font-size="9" font-weight="bold">PCIe</text>
+<text x="762" y="197" text-anchor="middle" fill="#8b949e" font-size="8">6 tensors</text>
+<text x="762" y="209" text-anchor="middle" fill="#8b949e" font-size="8">return</text>
+
+<!-- ═══════════════════════════════════
+     화살표 + 패킷 경로선 (상단)
+═══════════════════════════════════ -->
+<line x1="178" y1="200" x2="218" y2="200" stroke="#388bfd" stroke-width="2"/>
+<polygon points="218,195 218,205 226,200" fill="#388bfd"/>
+
+<line x1="366" y1="200" x2="572" y2="200" stroke="#f78166" stroke-width="2" stroke-dasharray="6,3"/>
+<polygon points="572,195 572,205 580,200" fill="#f78166"/>
+
+<line x1="788" y1="200" x2="800" y2="200" stroke="#f78166" stroke-width="2" stroke-dasharray="6,3"/>
+<polygon points="800,195 800,205 808,200" fill="#f78166"/>
+
+<line x1="948" y1="200" x2="978" y2="200" stroke="#a371f7" stroke-width="2"/>
+
+<!-- ═══════════════════════════════════
+     하단: 출력 텐서 상세 + NMS + GUI
+═══════════════════════════════════ -->
+
+<!-- 출력 텐서 박스 (Hailo 아래) -->
+<rect x="40" y="268" width="960" height="1" fill="#30363d"/>
+<text x="530" y="288" text-anchor="middle" fill="#8b949e" font-size="10" font-weight="bold">── Output Tensors from Hailo-8L ──</text>
+
+<!-- 텐서 6개 카드 -->
+<!-- conv41 -->
+<rect x="40" y="300" width="150" height="72" rx="7" fill="#1a1030" stroke="#a371f7" stroke-width="1.2"/>
+<text x="115" y="320" text-anchor="middle" fill="#a371f7" font-size="10" font-weight="bold">conv41</text>
+<text x="115" y="336" text-anchor="middle" fill="#8b949e" font-size="8.5">(1, 80, 80, 64)</text>
+<text x="115" y="350" text-anchor="middle" fill="#c9d1d9" font-size="8.5">bbox reg  stride 8</text>
+<text x="115" y="364" text-anchor="middle" fill="#3fb950" font-size="8">6400 anchors</text>
+
+<!-- conv52 -->
+<rect x="205" y="300" width="150" height="72" rx="7" fill="#1a1030" stroke="#a371f7" stroke-width="1.2"/>
+<text x="280" y="320" text-anchor="middle" fill="#a371f7" font-size="10" font-weight="bold">conv52</text>
+<text x="280" y="336" text-anchor="middle" fill="#8b949e" font-size="8.5">(1, 40, 40, 64)</text>
+<text x="280" y="350" text-anchor="middle" fill="#c9d1d9" font-size="8.5">bbox reg  stride 16</text>
+<text x="280" y="364" text-anchor="middle" fill="#3fb950" font-size="8">1600 anchors</text>
+
+<!-- conv62 -->
+<rect x="370" y="300" width="150" height="72" rx="7" fill="#1a1030" stroke="#a371f7" stroke-width="1.2"/>
+<text x="445" y="320" text-anchor="middle" fill="#a371f7" font-size="10" font-weight="bold">conv62</text>
+<text x="445" y="336" text-anchor="middle" fill="#8b949e" font-size="8.5">(1, 20, 20, 64)</text>
+<text x="445" y="350" text-anchor="middle" fill="#c9d1d9" font-size="8.5">bbox reg  stride 32</text>
+<text x="445" y="364" text-anchor="middle" fill="#3fb950" font-size="8">400 anchors</text>
+
+<!-- conv42 -->
+<rect x="535" y="300" width="150" height="72" rx="7" fill="#103018" stroke="#3fb950" stroke-width="1.2"/>
+<text x="610" y="320" text-anchor="middle" fill="#3fb950" font-size="10" font-weight="bold">conv42</text>
+<text x="610" y="336" text-anchor="middle" fill="#8b949e" font-size="8.5">(1, 80, 80, 2)</text>
+<text x="610" y="350" text-anchor="middle" fill="#c9d1d9" font-size="8.5">cls logits  stride 8</text>
+<text x="610" y="364" text-anchor="middle" fill="#3fb950" font-size="8">2 classes × 6400</text>
+
+<!-- conv53 -->
+<rect x="700" y="300" width="150" height="72" rx="7" fill="#103018" stroke="#3fb950" stroke-width="1.2"/>
+<text x="775" y="320" text-anchor="middle" fill="#3fb950" font-size="10" font-weight="bold">conv53</text>
+<text x="775" y="336" text-anchor="middle" fill="#8b949e" font-size="8.5">(1, 40, 40, 2)</text>
+<text x="775" y="350" text-anchor="middle" fill="#c9d1d9" font-size="8.5">cls logits  stride 16</text>
+<text x="775" y="364" text-anchor="middle" fill="#3fb950" font-size="8">2 classes × 1600</text>
+
+<!-- conv63 -->
+<rect x="865" y="300" width="150" height="72" rx="7" fill="#103018" stroke="#3fb950" stroke-width="1.2"/>
+<text x="940" y="320" text-anchor="middle" fill="#3fb950" font-size="10" font-weight="bold">conv63</text>
+<text x="940" y="336" text-anchor="middle" fill="#8b949e" font-size="8.5">(1, 20, 20, 2)</text>
+<text x="940" y="350" text-anchor="middle" fill="#c9d1d9" font-size="8.5">cls logits  stride 32</text>
+<text x="940" y="364" text-anchor="middle" fill="#3fb950" font-size="8">2 classes × 400</text>
+
+<!-- 텐서→DFL 수직선 -->
+<line x1="530" y1="256" x2="530" y2="340" stroke="#30363d" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="40"  y1="373" x2="1015" y2="373" stroke="#30363d" stroke-width="1"/>
+
+<!-- ═══════════════════════════════════
+     NMS + OUTPUT 블럭
+═══════════════════════════════════ -->
+
+<!-- NMS -->
+<rect x="200" y="395" width="260" height="80" rx="8" fill="url(#gNMS)" stroke="#e3b341" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="330" y="420" text-anchor="middle" fill="#f0d070" font-size="11" font-weight="bold">NMS  FILTER</text>
+<text x="330" y="437" text-anchor="middle" fill="#8b949e" font-size="9">conf ≥ threshold  →  keep</text>
+<text x="330" y="452" text-anchor="middle" fill="#c9d1d9" font-size="9">IoU ≥ 0.45  →  suppress</text>
+<text x="330" y="467" text-anchor="middle" fill="#3fb950" font-size="8.5">8400  →  N  final  boxes</text>
+
+<!-- GUI OUTPUT -->
+<rect x="570" y="395" width="420" height="80" rx="8" fill="url(#gOut)" stroke="#3fb950" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="780" y="420" text-anchor="middle" fill="#7ddb8e" font-size="11" font-weight="bold">GUI  OUTPUT</text>
+<text x="780" y="437" text-anchor="middle" fill="#8b949e" font-size="9">draw_detections: bbox rect + label + score</text>
+<text x="780" y="452" text-anchor="middle" fill="#c9d1d9" font-size="9">draw_status: class counts (rake / broken) + FPS</text>
+<text x="780" y="467" text-anchor="middle" fill="#3fb950" font-size="8.5">BGR → RGB → QImage → QPixmap → PyQt5 window</text>
+
+<!-- 연결선 텐서→NMS -->
+<line x1="115" y1="372" x2="115" y2="435" stroke="#a371f7" stroke-width="1.5" stroke-dasharray="4,3"/>
+<line x1="280" y1="372" x2="280" y2="395" stroke="#a371f7" stroke-width="1.5" stroke-dasharray="4,3"/>
+<line x1="445" y1="372" x2="445" y2="435" stroke="#a371f7" stroke-width="1.5" stroke-dasharray="4,3"/>
+<line x1="610" y1="372" x2="610" y2="435" stroke="#3fb950" stroke-width="1.5" stroke-dasharray="4,3"/>
+<line x1="775" y1="372" x2="775" y2="435" stroke="#3fb950" stroke-width="1.5" stroke-dasharray="4,3"/>
+<line x1="940" y1="372" x2="940" y2="435" stroke="#3fb950" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+<!-- NMS→GUI -->
+<line x1="460" y1="435" x2="570" y2="435" stroke="#e3b341" stroke-width="2"/>
+<polygon points="570,430 570,440 578,435" fill="#e3b341"/>
+
+<!-- ═══════════════════════════════════
+     애니메이션 패킷 (메인 상단 경로)
+═══════════════════════════════════ -->
+
+<!-- ①→② BGR frame (파랑) -->
+<circle r="7" fill="#388bfd" filter="url(#glow)">
+  <animateMotion dur="5s" repeatCount="indefinite" begin="0s"><mpath href="#p01"/></animateMotion>
+  <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.05;0.9;1" dur="5s" repeatCount="indefinite" begin="0s"/>
+</circle>
+
+<!-- ②→Hailo 640x640 (초록) -->
+<circle r="7" fill="#3fb950" filter="url(#glow)">
+  <animateMotion dur="5s" repeatCount="indefinite" begin="0.8s"><mpath href="#p12"/></animateMotion>
+  <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.05;0.9;1" dur="5s" repeatCount="indefinite" begin="0.8s"/>
+</circle>
+
+<!-- PCIe send (빨강) -->
+<circle r="8" fill="#f78166" filter="url(#glowS)">
+  <animateMotion dur="5s" repeatCount="indefinite" begin="1.6s"><mpath href="#p23"/></animateMotion>
+  <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.05;0.9;1" dur="5s" repeatCount="indefinite" begin="1.6s"/>
+</circle>
+
+<!-- PCIe return (빨강) -->
+<circle r="8" fill="#f78166" filter="url(#glowS)">
+  <animateMotion dur="5s" repeatCount="indefinite" begin="2.8s"><mpath href="#p34"/></animateMotion>
+  <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.05;0.9;1" dur="5s" repeatCount="indefinite" begin="2.8s"/>
+</circle>
+
+<!-- DFL→NMS (보라) -->
+<circle r="7" fill="#a371f7" filter="url(#glow)">
+  <animateMotion dur="5s" repeatCount="indefinite" begin="3.6s"><mpath href="#p45"/></animateMotion>
+  <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.05;0.9;1" dur="5s" repeatCount="indefinite" begin="3.6s"/>
+</circle>
+
+<!-- ── 블럭 활성 펄스 ── -->
+<rect x="30"  y="160" width="148" height="80" rx="8" fill="#388bfd" opacity="0">
+  <animate attributeName="opacity" values="0;0.18;0" keyTimes="0;0.08;0.3" dur="5s" repeatCount="indefinite" begin="0s"/>
+</rect>
+<rect x="218" y="160" width="148" height="80" rx="8" fill="#3fb950" opacity="0">
+  <animate attributeName="opacity" values="0;0.18;0" keyTimes="0;0.08;0.3" dur="5s" repeatCount="indefinite" begin="0.8s"/>
+</rect>
+<rect x="572" y="148" width="216" height="104" rx="8" fill="#f78166" opacity="0">
+  <animate attributeName="opacity" values="0;0.22;0" keyTimes="0;0.08;0.7" dur="5s" repeatCount="indefinite" begin="1.6s"/>
+</rect>
+<rect x="800" y="160" width="148" height="80" rx="8" fill="#a371f7" opacity="0">
+  <animate attributeName="opacity" values="0;0.18;0" keyTimes="0;0.08;0.3" dur="5s" repeatCount="indefinite" begin="2.8s"/>
+</rect>
+<rect x="200" y="395" width="260" height="80" rx="8" fill="#e3b341" opacity="0">
+  <animate attributeName="opacity" values="0;0.18;0" keyTimes="0;0.08;0.3" dur="5s" repeatCount="indefinite" begin="3.6s"/>
+</rect>
+<rect x="570" y="395" width="420" height="80" rx="8" fill="#3fb950" opacity="0">
+  <animate attributeName="opacity" values="0;0.18;0" keyTimes="0;0.08;0.3" dur="5s" repeatCount="indefinite" begin="4.3s"/>
+</rect>
+
+<!-- ── 데이터 레이블 (화살 아래) ── -->
+<text x="197" y="248" text-anchor="middle" fill="#388bfd" font-size="8.5">BGR frame</text>
+<text x="450" y="248" text-anchor="middle" fill="#3fb950" font-size="8.5">640×640 UINT8</text>
+<text x="680" y="248" text-anchor="middle" fill="#f78166" font-size="8.5">PCIe  ~1.2MB</text>
+<text x="762" y="248" text-anchor="middle" fill="#f78166" font-size="8.5">6 tensors  FLOAT32</text>
+<text x="963" y="248" text-anchor="middle" fill="#a371f7" font-size="8.5">8400 candidates</text>
+
+<!-- ── 타이밍 바 ── -->
+<rect x="40" y="590" width="980" height="6" rx="3" fill="#1c2128"/>
+<rect x="40" y="590" width="0"   height="6" rx="3" fill="#388bfd" opacity="0.8">
+  <animate attributeName="width" values="0;980" dur="5s" repeatCount="indefinite"/>
+  <animate attributeName="fill"  values="#388bfd;#3fb950;#f78166;#a371f7;#e3b341;#3fb950"
+           keyTimes="0;0.16;0.32;0.56;0.72;1" dur="5s" repeatCount="indefinite"/>
+</rect>
+<text x="530" y="612" text-anchor="middle" fill="#555" font-size="9">one frame cycle  ≈  50–100 ms  (NPU ~15 ms  +  CPU postprocess ~35–85 ms)</text>
+
+</svg>

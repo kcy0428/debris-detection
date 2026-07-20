@@ -1,0 +1,350 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1100" height="780" viewBox="0 0 1100 780" xmlns="http://www.w3.org/2000/svg" font-family="'Courier New', monospace">
+
+  <defs>
+    <!-- Gradients -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#0d1117"/>
+      <stop offset="100%" style="stop-color:#161b22"/>
+    </linearGradient>
+    <linearGradient id="cpuGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1f6feb"/>
+      <stop offset="100%" style="stop-color:#0d419d"/>
+    </linearGradient>
+    <linearGradient id="hailoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#f78166"/>
+      <stop offset="100%" style="stop-color:#b94040"/>
+    </linearGradient>
+    <linearGradient id="memGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#3fb950"/>
+      <stop offset="100%" style="stop-color:#238636"/>
+    </linearGradient>
+    <linearGradient id="dispGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#a371f7"/>
+      <stop offset="100%" style="stop-color:#6e40c9"/>
+    </linearGradient>
+    <linearGradient id="stepGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#388bfd22"/>
+      <stop offset="100%" style="stop-color:#1f6feb11"/>
+    </linearGradient>
+
+    <!-- Glow filters -->
+    <filter id="glowBlue" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glowRed" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glowGreen" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="shadow">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#000" flood-opacity="0.5"/>
+    </filter>
+
+    <!-- Packet markers -->
+    <marker id="arrowBlue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#388bfd"/>
+    </marker>
+    <marker id="arrowGreen" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#3fb950"/>
+    </marker>
+    <marker id="arrowRed" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#f78166"/>
+    </marker>
+    <marker id="arrowPurple" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#a371f7"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1100" height="780" fill="url(#bgGrad)"/>
+
+  <!-- Title -->
+  <text x="550" y="36" text-anchor="middle" fill="#e6edf3" font-size="18" font-weight="bold" letter-spacing="2">
+    Hailo-8L Inference Pipeline — Raspberry Pi 5
+  </text>
+  <text x="550" y="54" text-anchor="middle" fill="#8b949e" font-size="11">
+    YOLOv8-seg · best.hef · Debris Detection
+  </text>
+  <line x1="60" y1="62" x2="1040" y2="62" stroke="#30363d" stroke-width="1"/>
+
+  <!-- ═══════════════════════════════════════════════════
+       HARDWARE ZONE LABELS
+  ═══════════════════════════════════════════════════ -->
+  <!-- RPi5 CPU zone -->
+  <rect x="28" y="72" width="680" height="640" rx="12" fill="none" stroke="#1f6feb" stroke-width="1.5" stroke-dasharray="6,4" opacity="0.5"/>
+  <rect x="38" y="68" width="148" height="18" rx="4" fill="#0d1117"/>
+  <text x="112" y="81" text-anchor="middle" fill="#388bfd" font-size="11" font-weight="bold">Raspberry Pi 5  CPU</text>
+
+  <!-- Hailo-8L zone -->
+  <rect x="730" y="72" width="342" height="640" rx="12" fill="none" stroke="#f78166" stroke-width="1.5" stroke-dasharray="6,4" opacity="0.5"/>
+  <rect x="740" y="68" width="120" height="18" rx="4" fill="#0d1117"/>
+  <text x="800" y="81" text-anchor="middle" fill="#f78166" font-size="11" font-weight="bold">Hailo-8L  NPU</text>
+
+  <!-- ═══════════════════════════════════════════════════
+       STEP BLOCKS
+  ═══════════════════════════════════════════════════ -->
+
+  <!-- STEP 1: Video Decode -->
+  <rect x="48" y="90" width="200" height="100" rx="10" fill="url(#stepGrad)" stroke="#388bfd" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="48" y="90" width="200" height="28" rx="10" fill="url(#cpuGrad)" opacity="0.9"/>
+  <rect x="48" y="104" width="200" height="14" rx="0" fill="url(#cpuGrad)" opacity="0.9"/>
+  <text x="148" y="109" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="bold">① Video Decode</text>
+  <text x="148" y="130" text-anchor="middle" fill="#8b949e" font-size="10">OpenCV  VideoCapture</text>
+  <text x="148" y="146" text-anchor="middle" fill="#c9d1d9" font-size="10">trash.mp4  →  BGR frame</text>
+  <text x="148" y="162" text-anchor="middle" fill="#3fb950" font-size="10">1280 × 720 × 3  UINT8</text>
+
+  <!-- STEP 2: Letterbox -->
+  <rect x="48" y="218" width="200" height="100" rx="10" fill="url(#stepGrad)" stroke="#388bfd" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="48" y="218" width="200" height="28" rx="10" fill="url(#cpuGrad)" opacity="0.9"/>
+  <rect x="48" y="232" width="200" height="14" rx="0" fill="url(#cpuGrad)" opacity="0.9"/>
+  <text x="148" y="237" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="bold">② Letterbox Resize</text>
+  <text x="148" y="258" text-anchor="middle" fill="#8b949e" font-size="10">cv2.resize  +  padding</text>
+  <text x="148" y="274" text-anchor="middle" fill="#c9d1d9" font-size="10">scale=0.5 · pad=gray(114)</text>
+  <text x="148" y="290" text-anchor="middle" fill="#3fb950" font-size="10">640 × 640 × 3  UINT8</text>
+
+  <!-- STEP 3: PCIe Transfer -->
+  <rect x="48" y="346" width="200" height="100" rx="10" fill="none" stroke="#f78166" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="48" y="346" width="200" height="28" rx="10" fill="#3d1c1c" opacity="0.9"/>
+  <rect x="48" y="360" width="200" height="14" rx="0" fill="#3d1c1c" opacity="0.9"/>
+  <text x="148" y="365" text-anchor="middle" fill="#f78166" font-size="12" font-weight="bold">③ PCIe  Transfer</text>
+  <text x="148" y="386" text-anchor="middle" fill="#8b949e" font-size="10">HailoRT  InferVStreams</text>
+  <text x="148" y="402" text-anchor="middle" fill="#c9d1d9" font-size="10">CPU RAM → Hailo SRAM</text>
+  <text x="148" y="418" text-anchor="middle" fill="#f78166" font-size="10">~1.2 MB / frame</text>
+
+  <!-- STEP 4: Hailo NPU Inference -->
+  <rect x="750" y="90" width="300" height="356" rx="10" fill="#1a0f0f" stroke="#f78166" stroke-width="2" filter="url(#glowRed)"/>
+  <rect x="750" y="90" width="300" height="32" rx="10" fill="url(#hailoGrad)" opacity="0.95"/>
+  <rect x="750" y="108" width="300" height="14" rx="0" fill="url(#hailoGrad)" opacity="0.95"/>
+  <text x="900" y="112" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="bold">④ Hailo-8L  NPU  Inference</text>
+  <text x="900" y="140" text-anchor="middle" fill="#8b949e" font-size="10">best.hef  (YOLOv8-seg  compiled)</text>
+
+  <!-- Sub-blocks inside Hailo -->
+  <rect x="766" y="152" width="268" height="38" rx="6" fill="#2a1515" stroke="#f7816688" stroke-width="1"/>
+  <text x="900" y="169" text-anchor="middle" fill="#ffa07a" font-size="10" font-weight="bold">Backbone  (CSP-DarkNet)</text>
+  <text x="900" y="183" text-anchor="middle" fill="#8b949e" font-size="9">Feature extraction  ·  quantized INT8</text>
+
+  <rect x="766" y="198" width="268" height="38" rx="6" fill="#2a1515" stroke="#f7816688" stroke-width="1"/>
+  <text x="900" y="215" text-anchor="middle" fill="#ffa07a" font-size="10" font-weight="bold">Neck  (FPN + PAN)</text>
+  <text x="900" y="229" text-anchor="middle" fill="#8b949e" font-size="9">Multi-scale fusion  80/40/20 grids</text>
+
+  <rect x="766" y="244" width="268" height="38" rx="6" fill="#2a1515" stroke="#f7816688" stroke-width="1"/>
+  <text x="900" y="261" text-anchor="middle" fill="#ffa07a" font-size="10" font-weight="bold">Detection  Head</text>
+  <text x="900" y="275" text-anchor="middle" fill="#8b949e" font-size="9">DFL bbox reg  ·  cls logits  ·  mask coef</text>
+
+  <rect x="766" y="290" width="268" height="38" rx="6" fill="#2a1515" stroke="#f7816688" stroke-width="1"/>
+  <text x="900" y="307" text-anchor="middle" fill="#ffa07a" font-size="10" font-weight="bold">Segmentation  Head</text>
+  <text x="900" y="321" text-anchor="middle" fill="#8b949e" font-size="9">Proto masks  160×160×32</text>
+
+  <!-- Output tensors label -->
+  <text x="900" y="352" text-anchor="middle" fill="#8b949e" font-size="9">Output tensors  (raw,  no NMS)</text>
+  <rect x="766" y="358" width="268" height="76" rx="6" fill="#111" stroke="#30363d" stroke-width="1"/>
+  <text x="775" y="373" fill="#f78166" font-size="8.5" font-weight="bold">conv44</text><text x="820" y="373" fill="#8b949e" font-size="8.5"> (1,80,80,64)  bbox stride 8</text>
+  <text x="775" y="387" fill="#f78166" font-size="8.5" font-weight="bold">conv60</text><text x="820" y="387" fill="#8b949e" font-size="8.5"> (1,40,40,64)  bbox stride 16</text>
+  <text x="775" y="401" fill="#f78166" font-size="8.5" font-weight="bold">conv73</text><text x="820" y="401" fill="#8b949e" font-size="8.5"> (1,20,20,64)  bbox stride 32</text>
+  <text x="775" y="415" fill="#3fb950" font-size="8.5" font-weight="bold">concat15</text><text x="825" y="415" fill="#8b949e" font-size="8.5"> (1,1,8400,32) mask coef</text>
+  <text x="775" y="429" fill="#a371f7" font-size="8.5" font-weight="bold">conv48 </text><text x="820" y="429" fill="#8b949e" font-size="8.5"> (1,160,160,32) protos</text>
+
+  <!-- STEP 5: PCIe Return -->
+  <rect x="278" y="346" width="200" height="100" rx="10" fill="none" stroke="#f78166" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="278" y="346" width="200" height="28" rx="10" fill="#3d1c1c" opacity="0.9"/>
+  <rect x="278" y="360" width="200" height="14" rx="0" fill="#3d1c1c" opacity="0.9"/>
+  <text x="378" y="365" text-anchor="middle" fill="#f78166" font-size="12" font-weight="bold">⑤ PCIe  Return</text>
+  <text x="378" y="386" text-anchor="middle" fill="#8b949e" font-size="10">Hailo SRAM → CPU RAM</text>
+  <text x="378" y="402" text-anchor="middle" fill="#c9d1d9" font-size="10">5 output tensors</text>
+  <text x="378" y="418" text-anchor="middle" fill="#f78166" font-size="10">FLOAT32  dequantized</text>
+
+  <!-- STEP 6: DFL Box Decode -->
+  <rect x="48" y="474" width="200" height="110" rx="10" fill="url(#stepGrad)" stroke="#388bfd" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="48" y="474" width="200" height="28" rx="10" fill="url(#cpuGrad)" opacity="0.9"/>
+  <rect x="48" y="488" width="200" height="14" rx="0" fill="url(#cpuGrad)" opacity="0.9"/>
+  <text x="148" y="493" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="bold">⑥ DFL  Box  Decode</text>
+  <text x="148" y="514" text-anchor="middle" fill="#8b949e" font-size="10">softmax  over  16 bins</text>
+  <text x="148" y="530" text-anchor="middle" fill="#c9d1d9" font-size="10">3 scales → 8400 anchors</text>
+  <text x="148" y="546" text-anchor="middle" fill="#c9d1d9" font-size="10">sigmoid(cls) → confidence</text>
+  <text x="148" y="562" text-anchor="middle" fill="#3fb950" font-size="10">8400 × (x1,y1,x2,y2,conf)</text>
+
+  <!-- STEP 7: NMS -->
+  <rect x="278" y="474" width="200" height="110" rx="10" fill="url(#stepGrad)" stroke="#388bfd" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="278" y="474" width="200" height="28" rx="10" fill="url(#cpuGrad)" opacity="0.9"/>
+  <rect x="278" y="488" width="200" height="14" rx="0" fill="url(#cpuGrad)" opacity="0.9"/>
+  <text x="378" y="493" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="bold">⑦ NMS  Filter</text>
+  <text x="378" y="514" text-anchor="middle" fill="#8b949e" font-size="10">conf &gt; threshold  filter</text>
+  <text x="378" y="530" text-anchor="middle" fill="#c9d1d9" font-size="10">IoU &gt; 0.45  suppress</text>
+  <text x="378" y="546" text-anchor="middle" fill="#c9d1d9" font-size="10">8400  →  N  detections</text>
+  <text x="378" y="562" text-anchor="middle" fill="#3fb950" font-size="10">N  final  boxes  (N ≪ 8400)</text>
+
+  <!-- STEP 8: Mask Decode -->
+  <rect x="508" y="474" width="200" height="110" rx="10" fill="url(#stepGrad)" stroke="#388bfd" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="508" y="474" width="200" height="28" rx="10" fill="url(#cpuGrad)" opacity="0.9"/>
+  <rect x="508" y="488" width="200" height="14" rx="0" fill="url(#cpuGrad)" opacity="0.9"/>
+  <text x="608" y="493" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="bold">⑧ Mask  Decode</text>
+  <text x="608" y="514" text-anchor="middle" fill="#8b949e" font-size="10">coef(N×32) @ proto(32×25600)</text>
+  <text x="608" y="530" text-anchor="middle" fill="#c9d1d9" font-size="10">sigmoid  →  160×160  mask</text>
+  <text x="608" y="546" text-anchor="middle" fill="#c9d1d9" font-size="10">resize  →  1280×720</text>
+  <text x="608" y="562" text-anchor="middle" fill="#3fb950" font-size="10">binary  mask  per  object</text>
+
+  <!-- STEP 9: Visualize & Display -->
+  <rect x="168" y="622" width="364" height="100" rx="10" fill="none" stroke="#a371f7" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="168" y="622" width="364" height="28" rx="10" fill="url(#dispGrad)" opacity="0.9"/>
+  <rect x="168" y="636" width="364" height="14" rx="0" fill="url(#dispGrad)" opacity="0.9"/>
+  <text x="350" y="641" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="bold">⑨ Visualize  +  PyQt5  Display</text>
+  <text x="350" y="662" text-anchor="middle" fill="#8b949e" font-size="10">overlay_mask · draw_status · draw_gauge</text>
+  <text x="350" y="678" text-anchor="middle" fill="#c9d1d9" font-size="10">Coverage  % calc  →  LOW / NORMAL / HIGH  classify</text>
+  <text x="350" y="694" text-anchor="middle" fill="#a371f7" font-size="10">BGR→RGB  →  QImage  →  QPixmap  →  GUI</text>
+  <text x="350" y="710" text-anchor="middle" fill="#3fb950" font-size="10">Optional:  VideoWriter  →  output_result.mp4</text>
+
+  <!-- ═══════════════════════════════════════════════════
+       ARROWS (static paths)
+  ═══════════════════════════════════════════════════ -->
+
+  <!-- ①→② -->
+  <line x1="148" y1="190" x2="148" y2="218" stroke="#388bfd" stroke-width="2" marker-end="url(#arrowBlue)" opacity="0.7"/>
+
+  <!-- ②→③ -->
+  <line x1="148" y1="318" x2="148" y2="346" stroke="#388bfd" stroke-width="2" marker-end="url(#arrowBlue)" opacity="0.7"/>
+
+  <!-- ③→④ (PCIe send) -->
+  <path d="M248,396 Q490,396 750,300" stroke="#f78166" stroke-width="2" fill="none" marker-end="url(#arrowRed)" opacity="0.8" stroke-dasharray="8,3"/>
+
+  <!-- ④→⑤ (PCIe return) -->
+  <path d="M750,450 Q560,450 478,396" stroke="#f78166" stroke-width="2" fill="none" marker-end="url(#arrowRed)" opacity="0.8" stroke-dasharray="8,3"/>
+
+  <!-- ⑤→⑥ -->
+  <path d="M378,446 L378,462 L148,462 L148,474" stroke="#388bfd" stroke-width="2" fill="none" marker-end="url(#arrowBlue)" opacity="0.7"/>
+
+  <!-- ⑥→⑦ -->
+  <line x1="248" y1="529" x2="278" y2="529" stroke="#388bfd" stroke-width="2" marker-end="url(#arrowBlue)" opacity="0.7"/>
+
+  <!-- ⑦→⑧ -->
+  <line x1="478" y1="529" x2="508" y2="529" stroke="#388bfd" stroke-width="2" marker-end="url(#arrowBlue)" opacity="0.7"/>
+
+  <!-- ⑧→⑨ -->
+  <path d="M608,584 L608,606 L350,606 L350,622" stroke="#a371f7" stroke-width="2" fill="none" marker-end="url(#arrowPurple)" opacity="0.8"/>
+
+  <!-- ═══════════════════════════════════════════════════
+       ANIMATED DATA PACKETS
+  ═══════════════════════════════════════════════════ -->
+
+  <!-- Packet ①→② : frame data down -->
+  <circle r="6" fill="#388bfd" opacity="0.9" filter="url(#glowBlue)">
+    <animateMotion dur="2.4s" repeatCount="indefinite" begin="0s">
+      <mpath href="#path12"/>
+    </animateMotion>
+    <animate attributeName="opacity" values="0;1;1;0" dur="2.4s" repeatCount="indefinite" begin="0s"/>
+  </circle>
+  <path id="path12" d="M148,190 L148,218" fill="none"/>
+
+  <!-- Packet ②→③ : resized frame down -->
+  <circle r="6" fill="#388bfd" opacity="0.9" filter="url(#glowBlue)">
+    <animateMotion dur="2.4s" repeatCount="indefinite" begin="0.4s">
+      <mpath href="#path23"/>
+    </animateMotion>
+    <animate attributeName="opacity" values="0;1;1;0" dur="2.4s" repeatCount="indefinite" begin="0.4s"/>
+  </circle>
+  <path id="path23" d="M148,318 L148,346" fill="none"/>
+
+  <!-- Packet ③→④ : PCIe send (red, dashed path) -->
+  <circle r="7" fill="#f78166" opacity="0.9" filter="url(#glowRed)">
+    <animateMotion dur="1.2s" repeatCount="indefinite" begin="0.8s">
+      <mpath href="#path34"/>
+    </animateMotion>
+    <animate attributeName="opacity" values="0;1;1;0" dur="1.2s" repeatCount="indefinite" begin="0.8s"/>
+  </circle>
+  <path id="path34" d="M248,396 Q490,396 750,300" fill="none"/>
+
+  <!-- Packet ④→⑤ : PCIe return (red) -->
+  <circle r="7" fill="#f78166" opacity="0.9" filter="url(#glowRed)">
+    <animateMotion dur="1.2s" repeatCount="indefinite" begin="2.0s">
+      <mpath href="#path45"/>
+    </animateMotion>
+    <animate attributeName="opacity" values="0;1;1;0" dur="1.2s" repeatCount="indefinite" begin="2.0s"/>
+  </circle>
+  <path id="path45" d="M750,450 Q560,450 478,396" fill="none"/>
+
+  <!-- Packet ⑤→⑥ : tensors to CPU -->
+  <circle r="6" fill="#388bfd" opacity="0.9" filter="url(#glowBlue)">
+    <animateMotion dur="1.6s" repeatCount="indefinite" begin="3.2s">
+      <mpath href="#path56"/>
+    </animateMotion>
+    <animate attributeName="opacity" values="0;1;1;0" dur="1.6s" repeatCount="indefinite" begin="3.2s"/>
+  </circle>
+  <path id="path56" d="M378,446 L378,462 L148,462 L148,474" fill="none"/>
+
+  <!-- Packet ⑥→⑦ : decoded boxes -->
+  <circle r="6" fill="#388bfd" opacity="0.9" filter="url(#glowBlue)">
+    <animateMotion dur="1.0s" repeatCount="indefinite" begin="4.8s">
+      <mpath href="#path67"/>
+    </animateMotion>
+    <animate attributeName="opacity" values="0;1;1;0" dur="1.0s" repeatCount="indefinite" begin="4.8s"/>
+  </circle>
+  <path id="path67" d="M248,529 L278,529" fill="none"/>
+
+  <!-- Packet ⑦→⑧ : filtered boxes -->
+  <circle r="6" fill="#388bfd" opacity="0.9" filter="url(#glowBlue)">
+    <animateMotion dur="1.0s" repeatCount="indefinite" begin="5.8s">
+      <mpath href="#path78"/>
+    </animateMotion>
+    <animate attributeName="opacity" values="0;1;1;0" dur="1.0s" repeatCount="indefinite" begin="5.8s"/>
+  </circle>
+  <path id="path78" d="M478,529 L508,529" fill="none"/>
+
+  <!-- Packet ⑧→⑨ : mask + result -->
+  <circle r="7" fill="#a371f7" opacity="0.9" filter="url(#glowGreen)">
+    <animateMotion dur="1.6s" repeatCount="indefinite" begin="6.8s">
+      <mpath href="#path89"/>
+    </animateMotion>
+    <animate attributeName="opacity" values="0;1;1;0" dur="1.6s" repeatCount="indefinite" begin="6.8s"/>
+  </circle>
+  <path id="path89" d="M608,584 L608,606 L350,606 L350,622" fill="none"/>
+
+  <!-- ═══════════════════════════════════════════════════
+       LEGEND
+  ═══════════════════════════════════════════════════ -->
+  <rect x="750" y="474" width="322" height="238" rx="10" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+  <text x="911" y="494" text-anchor="middle" fill="#e6edf3" font-size="12" font-weight="bold">Legend</text>
+  <line x1="762" y1="500" x2="1060" y2="500" stroke="#30363d" stroke-width="1"/>
+
+  <!-- CPU block -->
+  <rect x="768" y="510" width="14" height="14" rx="3" fill="url(#cpuGrad)"/>
+  <text x="790" y="522" fill="#c9d1d9" font-size="11">CPU  processing  block</text>
+
+  <!-- Hailo block -->
+  <rect x="768" y="532" width="14" height="14" rx="3" fill="url(#hailoGrad)"/>
+  <text x="790" y="544" fill="#c9d1d9" font-size="11">Hailo-8L  NPU  block</text>
+
+  <!-- PCIe arrow -->
+  <line x1="768" y1="561" x2="782" y2="561" stroke="#f78166" stroke-width="2" stroke-dasharray="4,2" marker-end="url(#arrowRed)"/>
+  <text x="790" y="565" fill="#c9d1d9" font-size="11">PCIe  data  transfer</text>
+
+  <!-- CPU arrow -->
+  <line x1="768" y1="583" x2="782" y2="583" stroke="#388bfd" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <text x="790" y="587" fill="#c9d1d9" font-size="11">CPU  data  flow</text>
+
+  <!-- Display arrow -->
+  <line x1="768" y1="605" x2="782" y2="605" stroke="#a371f7" stroke-width="2" marker-end="url(#arrowPurple)"/>
+  <text x="790" y="609" fill="#c9d1d9" font-size="11">Display  output</text>
+
+  <line x1="762" y1="620" x2="1060" y2="620" stroke="#30363d" stroke-width="1"/>
+  <text x="911" y="636" text-anchor="middle" fill="#8b949e" font-size="10">Bottleneck  note:</text>
+  <text x="911" y="652" text-anchor="middle" fill="#f78166" font-size="10">Steps  ⑥⑦⑧  run  on  CPU  (no  NMS  in  HEF)</text>
+  <text x="911" y="668" text-anchor="middle" fill="#8b949e" font-size="10">8400  anchors  ×  softmax  per  frame</text>
+  <text x="911" y="684" text-anchor="middle" fill="#3fb950" font-size="10">→  Recompile  HEF  with  NMS  to  fix</text>
+
+  <!-- Animated Hailo pulse ring -->
+  <circle cx="900" cy="268" r="20" fill="none" stroke="#f78166" stroke-width="2" opacity="0">
+    <animate attributeName="r" values="20;60" dur="2s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.6;0" dur="2s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Footer -->
+  <line x1="60" y1="748" x2="1040" y2="748" stroke="#30363d" stroke-width="1"/>
+  <text x="550" y="764" text-anchor="middle" fill="#8b949e" font-size="10">
+    Total  latency  per  frame:  NPU ~15ms  +  CPU postprocess ~40-80ms  →  ~10-20 FPS  (estimate)
+  </text>
+
+</svg>

@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="900" height="220" viewBox="0 0 900 220" xmlns="http://www.w3.org/2000/svg" font-family="'Courier New', monospace">
+
+  <defs>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glowStrong">
+      <feGaussianBlur stdDeviation="7" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+
+    <!-- 각 블럭 gradient -->
+    <linearGradient id="gVideo" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#1f4e8c"/>
+      <stop offset="100%" style="stop-color:#0d2a52"/>
+    </linearGradient>
+    <linearGradient id="gResize" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#1a6e3c"/>
+      <stop offset="100%" style="stop-color:#0d3d21"/>
+    </linearGradient>
+    <linearGradient id="gHailo" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#8b2c0d"/>
+      <stop offset="100%" style="stop-color:#5a1a07"/>
+    </linearGradient>
+    <linearGradient id="gPost" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#4a1e8a"/>
+      <stop offset="100%" style="stop-color:#2a0f5a"/>
+    </linearGradient>
+    <linearGradient id="gOut" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#5a5a0a"/>
+      <stop offset="100%" style="stop-color:#3a3a05"/>
+    </linearGradient>
+
+    <!-- 패킷 경로들 -->
+    <path id="p1" d="M168,110 L212,110"/>
+    <path id="p2" d="M322,110 L366,110"/>
+    <path id="p3" d="M476,110 L520,110"/>
+    <path id="p4" d="M630,110 L674,110"/>
+  </defs>
+
+  <!-- Background -->
+  <rect width="900" height="220" fill="#0d1117"/>
+
+  <!-- ── 블럭 5개 ── -->
+
+  <!-- 1. Video -->
+  <rect x="20" y="70" width="148" height="80" rx="10" fill="url(#gVideo)" stroke="#388bfd" stroke-width="1.5"/>
+  <text x="94" y="102" text-anchor="middle" fill="#7eb8ff" font-size="11" font-weight="bold">VIDEO</text>
+  <text x="94" y="118" text-anchor="middle" fill="#8b949e" font-size="9">trash.mp4</text>
+  <text x="94" y="133" text-anchor="middle" fill="#c9d1d9" font-size="9">1280×720</text>
+
+  <!-- 2. Letterbox -->
+  <rect x="174" y="70" width="148" height="80" rx="10" fill="url(#gResize)" stroke="#3fb950" stroke-width="1.5"/>
+  <text x="248" y="102" text-anchor="middle" fill="#7ddb8e" font-size="11" font-weight="bold">LETTERBOX</text>
+  <text x="248" y="118" text-anchor="middle" fill="#8b949e" font-size="9">resize + pad</text>
+  <text x="248" y="133" text-anchor="middle" fill="#c9d1d9" font-size="9">640×640</text>
+
+  <!-- 3. Hailo NPU -->
+  <rect x="328" y="55" width="148" height="110" rx="10" fill="url(#gHailo)" stroke="#f78166" stroke-width="2"/>
+  <text x="402" y="92" text-anchor="middle" fill="#ffaa88" font-size="11" font-weight="bold">HAILO-8L</text>
+  <text x="402" y="108" text-anchor="middle" fill="#8b949e" font-size="9">NPU  Inference</text>
+  <text x="402" y="123" text-anchor="middle" fill="#c9d1d9" font-size="9">best.hef</text>
+  <text x="402" y="138" text-anchor="middle" fill="#f78166" font-size="9">INT8  ~15ms</text>
+  <!-- pulse ring -->
+  <circle cx="402" cy="110" r="10" fill="none" stroke="#f78166" stroke-width="1.5" opacity="0">
+    <animate attributeName="r" values="10;54" dur="1.8s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.7;0" dur="1.8s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- 4. Postprocess -->
+  <rect x="482" y="70" width="148" height="80" rx="10" fill="url(#gPost)" stroke="#a371f7" stroke-width="1.5"/>
+  <text x="556" y="99" text-anchor="middle" fill="#c49aff" font-size="11" font-weight="bold">POSTPROCESS</text>
+  <text x="556" y="115" text-anchor="middle" fill="#8b949e" font-size="9">DFL · NMS · Mask</text>
+  <text x="556" y="130" text-anchor="middle" fill="#c9d1d9" font-size="9">8400→N  boxes</text>
+
+  <!-- 5. Output -->
+  <rect x="636" y="70" width="148" height="80" rx="10" fill="url(#gOut)" stroke="#e3b341" stroke-width="1.5"/>
+  <text x="710" y="102" text-anchor="middle" fill="#f0d070" font-size="11" font-weight="bold">GUI  OUTPUT</text>
+  <text x="710" y="118" text-anchor="middle" fill="#8b949e" font-size="9">mask overlay</text>
+  <text x="710" y="133" text-anchor="middle" fill="#c9d1d9" font-size="9">LOW/NORMAL/HIGH</text>
+
+  <!-- ── 화살표 선 ── -->
+  <line x1="168" y1="110" x2="174" y2="110" stroke="#388bfd" stroke-width="2"/>
+  <line x1="322" y1="110" x2="328" y2="110" stroke="#3fb950" stroke-width="2"/>
+  <line x1="476" y1="110" x2="482" y2="110" stroke="#f78166" stroke-width="2"/>
+  <line x1="630" y1="110" x2="636" y2="110" stroke="#a371f7" stroke-width="2"/>
+
+  <!-- 화살촉 -->
+  <polygon points="174,105 174,115 182,110" fill="#388bfd"/>
+  <polygon points="328,105 328,115 336,110" fill="#3fb950"/>
+  <polygon points="482,105 482,115 490,110" fill="#f78166"/>
+  <polygon points="636,105 636,115 644,110" fill="#a371f7"/>
+
+  <!-- ── 레이블 (화살 아래) ── -->
+  <text x="191" y="175" text-anchor="middle" fill="#388bfd" font-size="8.5">BGR frame</text>
+  <text x="345" y="175" text-anchor="middle" fill="#3fb950" font-size="8.5">640×640 UINT8</text>
+  <text x="499" y="175" text-anchor="middle" fill="#f78166" font-size="8.5">raw tensors</text>
+  <text x="653" y="175" text-anchor="middle" fill="#a371f7" font-size="8.5">boxes + masks</text>
+
+  <!-- PCIe 레이블 -->
+  <text x="345" y="190" text-anchor="middle" fill="#555" font-size="8">── PCIe ──</text>
+  <text x="499" y="190" text-anchor="middle" fill="#555" font-size="8">── PCIe ──</text>
+
+  <!-- ── 애니메이션 패킷 ── -->
+
+  <!-- 패킷 1: Video → Letterbox (파랑) -->
+  <circle r="7" fill="#388bfd" filter="url(#glow)">
+    <animateMotion dur="4s" repeatCount="indefinite" begin="0s">
+      <mpath href="#p1"/>
+    </animateMotion>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.05;0.9;1" dur="4s" repeatCount="indefinite" begin="0s"/>
+  </circle>
+
+  <!-- 패킷 2: Letterbox → Hailo (초록) -->
+  <circle r="7" fill="#3fb950" filter="url(#glow)">
+    <animateMotion dur="4s" repeatCount="indefinite" begin="0.7s">
+      <mpath href="#p2"/>
+    </animateMotion>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.05;0.9;1" dur="4s" repeatCount="indefinite" begin="0.7s"/>
+  </circle>
+
+  <!-- 패킷 3: Hailo → Postprocess (빨강) -->
+  <circle r="8" fill="#f78166" filter="url(#glowStrong)">
+    <animateMotion dur="4s" repeatCount="indefinite" begin="1.8s">
+      <mpath href="#p3"/>
+    </animateMotion>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.05;0.9;1" dur="4s" repeatCount="indefinite" begin="1.8s"/>
+  </circle>
+
+  <!-- 패킷 4: Postprocess → Output (보라) -->
+  <circle r="7" fill="#a371f7" filter="url(#glow)">
+    <animateMotion dur="4s" repeatCount="indefinite" begin="2.8s">
+      <mpath href="#p4"/>
+    </animateMotion>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.05;0.9;1" dur="4s" repeatCount="indefinite" begin="2.8s"/>
+  </circle>
+
+  <!-- ── 블럭 활성화 펄스 (패킷 도착 시 깜빡임) ── -->
+
+  <!-- Video 활성 -->
+  <rect x="20" y="70" width="148" height="80" rx="10" fill="#388bfd" opacity="0">
+    <animate attributeName="opacity" values="0;0.15;0" keyTimes="0;0.1;0.3" dur="4s" repeatCount="indefinite" begin="0s"/>
+  </rect>
+
+  <!-- Letterbox 활성 -->
+  <rect x="174" y="70" width="148" height="80" rx="10" fill="#3fb950" opacity="0">
+    <animate attributeName="opacity" values="0;0.15;0" keyTimes="0;0.1;0.3" dur="4s" repeatCount="indefinite" begin="0.7s"/>
+  </rect>
+
+  <!-- Hailo 활성 -->
+  <rect x="328" y="55" width="148" height="110" rx="10" fill="#f78166" opacity="0">
+    <animate attributeName="opacity" values="0;0.2;0" keyTimes="0;0.1;0.8" dur="4s" repeatCount="indefinite" begin="1.0s"/>
+  </rect>
+
+  <!-- Postprocess 활성 -->
+  <rect x="482" y="70" width="148" height="80" rx="10" fill="#a371f7" opacity="0">
+    <animate attributeName="opacity" values="0;0.15;0" keyTimes="0;0.1;0.3" dur="4s" repeatCount="indefinite" begin="2.8s"/>
+  </rect>
+
+  <!-- Output 활성 -->
+  <rect x="636" y="70" width="148" height="80" rx="10" fill="#e3b341" opacity="0">
+    <animate attributeName="opacity" values="0;0.15;0" keyTimes="0;0.1;0.3" dur="4s" repeatCount="indefinite" begin="3.5s"/>
+  </rect>
+
+  <!-- ── 하단 타이밍 바 ── -->
+  <rect x="20" y="200" width="820" height="6" rx="3" fill="#1c2128"/>
+  <!-- 진행 바 -->
+  <rect x="20" y="200" width="0" height="6" rx="3" fill="#388bfd" opacity="0.7">
+    <animate attributeName="width" values="0;820" dur="4s" repeatCount="indefinite"/>
+    <animate attributeName="fill" values="#388bfd;#3fb950;#f78166;#a371f7;#e3b341" keyTimes="0;0.25;0.5;0.75;1" dur="4s" repeatCount="indefinite"/>
+  </rect>
+
+</svg>
